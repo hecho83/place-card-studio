@@ -1,0 +1,5 @@
+// Static-only host: deliberately no COOP/COEP and no SPA fallback.
+import http from 'node:http';import {readFile} from 'node:fs/promises';import {resolve,extname,sep} from 'node:path';
+const root=resolve('dist'),base=process.env.BASE_PATH||'/nome-repository/';
+const types={'.html':'text/html','.js':'text/javascript','.wasm':'application/wasm','.ttf':'font/ttf','.css':'text/css','.svg':'image/svg+xml','.webmanifest':'application/manifest+json'};
+http.createServer(async(req,res)=>{try{const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);if(!path.startsWith(base)){res.writeHead(404).end();return;}const target=resolve(root,path.slice(base.length)||'index.html');if(!target.startsWith(root+sep)){res.writeHead(403).end();return;}const data=await readFile(target);res.writeHead(200,{'Content-Type':types[extname(target)]||'application/octet-stream','Cache-Control':'no-cache'}).end(data);}catch{res.writeHead(404).end();}}).listen(4173,'127.0.0.1',()=>console.log('http://127.0.0.1:4173'+base));
