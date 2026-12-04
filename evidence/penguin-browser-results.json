@@ -1,0 +1,345 @@
+{
+  "config": {
+    "configFile": "L:\\Sviluppo\\Place Card Studio\\playwright.config.ts",
+    "rootDir": "L:/Sviluppo/Place Card Studio/tests/browser",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "L:/Sviluppo/Place Card Studio/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-desktop",
+        "name": "chromium-desktop",
+        "testDir": "L:/Sviluppo/Place Card Studio/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "L:/Sviluppo/Place Card Studio/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-mobile",
+        "name": "chromium-mobile",
+        "testDir": "L:/Sviluppo/Place Card Studio/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "L:/Sviluppo/Place Card Studio/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox-desktop",
+        "name": "firefox-desktop",
+        "testDir": "L:/Sviluppo/Place Card Studio/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.57.0",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run preview",
+      "url": "http://127.0.0.1:4173/nome-repository/",
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "penguin.spec.ts",
+      "file": "penguin.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "categorie e pinguino completo: due costruzioni e file reali",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2550,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T18:44:33.810Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5f66ad1e000a68aebc97-466c9c83c997f2d8f651",
+          "file": "penguin.spec.ts",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "categorie e pinguino completo: due costruzioni e file reali",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3031,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T18:44:40.211Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5f66ad1e000a68aebc97-763a50e4919b942ad3ff",
+          "file": "penguin.spec.ts",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "categorie e pinguino completo: due costruzioni e file reali",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox-desktop",
+              "projectName": "firefox-desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3257,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T18:44:47.570Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5f66ad1e000a68aebc97-1bcaae533b67f95df190",
+          "file": "penguin.spec.ts",
+          "line": 5,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "poc.spec.ts",
+      "file": "poc.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "build statica: worker, font, rendering, download e offline",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3132,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T18:44:36.425Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "asset-evidence",
+                      "contentType": "application/json",
+                      "body": "WwogIHsKICAgICJ1cmwiOiAiaHR0cDovLzEyNy4wLjAuMTo0MTczL25vbWUtcmVwb3NpdG9yeS8iLAogICAgIm1pbWUiOiAidGV4dC9odG1sIgogIH0sCiAgewogICAgInVybCI6ICJodHRwOi8vMTI3LjAuMC4xOjQxNzMvbm9tZS1yZXBvc2l0b3J5L2Fzc2V0cy9pbmRleC00aVhZUGIwTi5jc3MiLAogICAgIm1pbWUiOiAidGV4dC9jc3MiCiAgfSwKICB7CiAgICAidXJsIjogImh0dHA6Ly8xMjcuMC4wLjE6NDE3My9ub21lLXJlcG9zaXRvcnkvYXNzZXRzL2luZGV4LUROSEFpYnVBLmpzIiwKICAgICJtaW1lIjogInRleHQvamF2YXNjcmlwdCIKICB9LAogIHsKICAgICJ1cmwiOiAiaHR0cDovLzEyNy4wLjAuMTo0MTczL25vbWUtcmVwb3NpdG9yeS9hc3NldHMvZ2VvbWV0cnkud29ya2VyLUNqbldhY1ZXLmpzIiwKICAgICJtaW1lIjogInRleHQvamF2YXNjcmlwdCIKICB9LAogIHsKICAgICJ1cmwiOiAiaHR0cDovLzEyNy4wLjAuMTo0MTczL25vbWUtcmVwb3NpdG9yeS9hc3NldHMvbWFuaWZvbGQtQl95TGhPa2Iud2FzbSIsCiAgICAibWltZSI6ICJhcHBsaWNhdGlvbi93YXNtIgogIH0sCiAgewogICAgInVybCI6ICJodHRwOi8vMTI3LjAuMC4xOjQxNzMvbm9tZS1yZXBvc2l0b3J5L2ZvbnRzL05vdG9TYW5zLnR0ZiIsCiAgICAibWltZSI6ICJmb250L3R0ZiIKICB9LAogIHsKICAgICJ1cmwiOiAiaHR0cDovLzEyNy4wLjAuMTo0MTczL25vbWUtcmVwb3NpdG9yeS8iLAogICAgIm1pbWUiOiAidGV4dC9odG1sIgogIH0sCiAgewogICAgInVybCI6ICJodHRwOi8vMTI3LjAuMC4xOjQxNzMvbm9tZS1yZXBvc2l0b3J5L2Fzc2V0cy9pbmRleC00aVhZUGIwTi5jc3MiLAogICAgIm1pbWUiOiAidGV4dC9jc3MiCiAgfSwKICB7CiAgICAidXJsIjogImh0dHA6Ly8xMjcuMC4wLjE6NDE3My9ub21lLXJlcG9zaXRvcnkvYXNzZXRzL2luZGV4LUROSEFpYnVBLmpzIiwKICAgICJtaW1lIjogInRleHQvamF2YXNjcmlwdCIKICB9LAogIHsKICAgICJ1cmwiOiAiaHR0cDovLzEyNy4wLjAuMTo0MTczL25vbWUtcmVwb3NpdG9yeS9hc3NldHMvZ2VvbWV0cnkud29ya2VyLUNqbldhY1ZXLmpzIiwKICAgICJtaW1lIjogInRleHQvamF2YXNjcmlwdCIKICB9LAogIHsKICAgICJ1cmwiOiAiaHR0cDovLzEyNy4wLjAuMTo0MTczL25vbWUtcmVwb3NpdG9yeS9hc3NldHMvbWFuaWZvbGQtQl95TGhPa2Iud2FzbSIsCiAgICAibWltZSI6ICJhcHBsaWNhdGlvbi93YXNtIgogIH0sCiAgewogICAgInVybCI6ICJodHRwOi8vMTI3LjAuMC4xOjQxNzMvbm9tZS1yZXBvc2l0b3J5L2ZvbnRzL05vdG9TYW5zLnR0ZiIsCiAgICAibWltZSI6ICJmb250L3R0ZiIKICB9Cl0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6d7e63ce0b77add0e8be-e426da8de91ff0b49e05",
+          "file": "poc.spec.ts",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "build statica: worker, font, rendering, download e offline",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3565,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T18:44:43.311Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "asset-evidence",
+                      "contentType": "application/json",
+                      "body": "WwogIHsKICAgICJ1cmwiOiAiaHR0cDovLzEyNy4wLjAuMTo0MTczL25vbWUtcmVwb3NpdG9yeS8iLAogICAgIm1pbWUiOiAidGV4dC9odG1sIgogIH0sCiAgewogICAgInVybCI6ICJodHRwOi8vMTI3LjAuMC4xOjQxNzMvbm9tZS1yZXBvc2l0b3J5L2Fzc2V0cy9pbmRleC00aVhZUGIwTi5jc3MiLAogICAgIm1pbWUiOiAidGV4dC9jc3MiCiAgfSwKICB7CiAgICAidXJsIjogImh0dHA6Ly8xMjcuMC4wLjE6NDE3My9ub21lLXJlcG9zaXRvcnkvYXNzZXRzL2luZGV4LUROSEFpYnVBLmpzIiwKICAgICJtaW1lIjogInRleHQvamF2YXNjcmlwdCIKICB9LAogIHsKICAgICJ1cmwiOiAiaHR0cDovLzEyNy4wLjAuMTo0MTczL25vbWUtcmVwb3NpdG9yeS9hc3NldHMvZ2VvbWV0cnkud29ya2VyLUNqbldhY1ZXLmpzIiwKICAgICJtaW1lIjogInRleHQvamF2YXNjcmlwdCIKICB9LAogIHsKICAgICJ1cmwiOiAiaHR0cDovLzEyNy4wLjAuMTo0MTczL25vbWUtcmVwb3NpdG9yeS9hc3NldHMvbWFuaWZvbGQtQl95TGhPa2Iud2FzbSIsCiAgICAibWltZSI6ICJhcHBsaWNhdGlvbi93YXNtIgogIH0sCiAgewogICAgInVybCI6ICJodHRwOi8vMTI3LjAuMC4xOjQxNzMvbm9tZS1yZXBvc2l0b3J5L2ZvbnRzL05vdG9TYW5zLnR0ZiIsCiAgICAibWltZSI6ICJmb250L3R0ZiIKICB9LAogIHsKICAgICJ1cmwiOiAiaHR0cDovLzEyNy4wLjAuMTo0MTczL25vbWUtcmVwb3NpdG9yeS8iLAogICAgIm1pbWUiOiAidGV4dC9odG1sIgogIH0sCiAgewogICAgInVybCI6ICJodHRwOi8vMTI3LjAuMC4xOjQxNzMvbm9tZS1yZXBvc2l0b3J5L2Fzc2V0cy9pbmRleC00aVhZUGIwTi5jc3MiLAogICAgIm1pbWUiOiAidGV4dC9jc3MiCiAgfSwKICB7CiAgICAidXJsIjogImh0dHA6Ly8xMjcuMC4wLjE6NDE3My9ub21lLXJlcG9zaXRvcnkvYXNzZXRzL2luZGV4LUROSEFpYnVBLmpzIiwKICAgICJtaW1lIjogInRleHQvamF2YXNjcmlwdCIKICB9LAogIHsKICAgICJ1cmwiOiAiaHR0cDovLzEyNy4wLjAuMTo0MTczL25vbWUtcmVwb3NpdG9yeS9hc3NldHMvZ2VvbWV0cnkud29ya2VyLUNqbldhY1ZXLmpzIiwKICAgICJtaW1lIjogInRleHQvamF2YXNjcmlwdCIKICB9LAogIHsKICAgICJ1cmwiOiAiaHR0cDovLzEyNy4wLjAuMTo0MTczL25vbWUtcmVwb3NpdG9yeS9hc3NldHMvbWFuaWZvbGQtQl95TGhPa2Iud2FzbSIsCiAgICAibWltZSI6ICJhcHBsaWNhdGlvbi93YXNtIgogIH0sCiAgewogICAgInVybCI6ICJodHRwOi8vMTI3LjAuMC4xOjQxNzMvbm9tZS1yZXBvc2l0b3J5L2ZvbnRzL05vdG9TYW5zLnR0ZiIsCiAgICAibWltZSI6ICJmb250L3R0ZiIKICB9Cl0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6d7e63ce0b77add0e8be-e7851cc1f7d51acd38de",
+          "file": "poc.spec.ts",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "build statica: worker, font, rendering, download e offline",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox-desktop",
+              "projectName": "firefox-desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2741,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T18:44:51.278Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "asset-evidence",
+                      "contentType": "application/json",
+                      "body": "WwogIHsKICAgICJ1cmwiOiAiaHR0cDovLzEyNy4wLjAuMTo0MTczL25vbWUtcmVwb3NpdG9yeS8iLAogICAgIm1pbWUiOiAidGV4dC9odG1sIgogIH0sCiAgewogICAgInVybCI6ICJodHRwOi8vMTI3LjAuMC4xOjQxNzMvbm9tZS1yZXBvc2l0b3J5L2Fzc2V0cy9pbmRleC1ETkhBaWJ1QS5qcyIsCiAgICAibWltZSI6ICJ0ZXh0L2phdmFzY3JpcHQiCiAgfSwKICB7CiAgICAidXJsIjogImh0dHA6Ly8xMjcuMC4wLjE6NDE3My9ub21lLXJlcG9zaXRvcnkvYXNzZXRzL2luZGV4LTRpWFlQYjBOLmNzcyIsCiAgICAibWltZSI6ICJ0ZXh0L2NzcyIKICB9LAogIHsKICAgICJ1cmwiOiAiaHR0cDovLzEyNy4wLjAuMTo0MTczL25vbWUtcmVwb3NpdG9yeS9hc3NldHMvZ2VvbWV0cnkud29ya2VyLUNqbldhY1ZXLmpzIiwKICAgICJtaW1lIjogInRleHQvamF2YXNjcmlwdCIKICB9LAogIHsKICAgICJ1cmwiOiAiaHR0cDovLzEyNy4wLjAuMTo0MTczL25vbWUtcmVwb3NpdG9yeS9hc3NldHMvbWFuaWZvbGQtQl95TGhPa2Iud2FzbSIsCiAgICAibWltZSI6ICJhcHBsaWNhdGlvbi93YXNtIgogIH0sCiAgewogICAgInVybCI6ICJodHRwOi8vMTI3LjAuMC4xOjQxNzMvbm9tZS1yZXBvc2l0b3J5L2ZvbnRzL05vdG9TYW5zLnR0ZiIsCiAgICAibWltZSI6ICJmb250L3R0ZiIKICB9Cl0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6d7e63ce0b77add0e8be-63ad1aa993f4cc3fbdcb",
+          "file": "poc.spec.ts",
+          "line": 5,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-04T18:44:32.700Z",
+    "duration": 21910.827,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

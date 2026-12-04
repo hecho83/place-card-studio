@@ -1,40 +1,46 @@
-# Place Card Studio — piano dopo il PoC
+# Place Card Studio — stato e piano
 
-## Ambito consegnato
+## Ambito autorizzato
 
-PoC tecnico React/TypeScript/Vite, Three.js, Manifold WASM nel Web Worker dedicato, conversione SVG e OpenType.js, Noto Sans locale, JSZip, STL binario, 3MF Core multicorpo con due materiali base, service worker minimale. Nessun pinguino, catalogo, batch creator o backend.
+Il 4 dicembre 2026 l'utente ha richiesto il catalogo per Natale, Pasqua, Halloween e altre festività e il primo pinguino natalizio completo. Questo supera il precedente limite del solo PoC tecnico. Il pinguino è ora il modello iniziale; le altre categorie non contengono ancora modelli e lo dichiarano esplicitamente. Il campione tecnico originale resta disponibile per regressioni e import SVG.
 
-## Geometria campione
+Applicazione statica React/TypeScript/Vite, Three.js e Manifold WASM nel worker. Nessun backend, CDN runtime o requisito COOP/COEP. Font Noto Sans locale sotto OFL. Sito: https://hecho83.github.io/place-card-studio/. Repository: https://github.com/hecho83/place-card-studio. Pubblicazione su questa destinazione già autorizzata.
 
-La modalità predefinita è **Assieme integrato**: basetta piena, targhetta piatta senza tenone, nome in rilievo. Tre corpi a contatto per conservare i due materiali. La modalità **Parti intercambiabili** aggiunge tenone e sede; le misure di incastro riportate sotto si applicano solo a questa modalità. La vista esplosa è soltanto una visualizzazione e non cambia modalità o file esportati. Tutti gli export, inclusi ZIP e STL, usano le mesh generate nella modalità scelta.
+## Catalogo e geometrie
 
-Basetta 80 × 30 × 6 mm. Sede ottenuta mediante differenza booleana, profonda 4,1 mm. Tenone 20 × 4 × 4 mm collegato alla targhetta 70 × 22 × 3 mm. Gioco configurabile 0,1–0,6 mm per lato in XY; 0,1 mm sotto il tenone. Nome alto al massimo 14 mm e largo al massimo 60 mm, rilievo 0,8 mm. Nome, targhetta e basetta sono tre oggetti; il testo può avere più componenti disconnesse (lettere e punti).
+src/catalog.ts definisce categorie e modelli con identificatori stabili, descrizione e palette. src/penguin.ts costruisce il personaggio a sagoma estrusa con dettagli frontali. Non è una scultura a tutto tondo. Il modello include corpo/ali, viso/ventre, occhi sorridenti, becco/zampe, cuffie/sciarpa, targhetta e nome, oltre alla basetta.
 
-Il testo poggia sulla superficie della targhetta; non ci sono volumi di colori diversi sovrapposti. Le parti restano in coordinate assemblate anche negli STL. Il posizionamento per la stampa richiede lo slicer. Gioco nominale e mesh chiusa non dimostrano l'accoppiamento fisico o l'adesione tra colori.
-
-## Architettura e decisioni
-
-UI: parsing SVG con SVGLoader, invio contorni e parametri al worker. Worker: carica WASM tramite URL riscritto da Vite e font locale; OpenType.js converte le curve in polilinee, Manifold estrude/unisce/sottrae. Mesh restituite come typed array trasferiti. Gli oggetti WASM sono liberati in finally. Nessun pthread e nessuna memoria condivisa richiesta dalla configurazione scelta; test browser con crossOriginIsolated=false.
-
-3MF: pacchetto OPC con Content Types, relazione al modello, tre mesh, due basematerials e un assieme di componenti. Nessun formato proprietario Bambu, profilo stampante, preset filamento o mapping AMS. JSZip usato per 3MF e archivio dei singoli STL. PWA: precache integrale al build, cache versionata a contenuto; offline solo dopo installazione completa del service worker. Nessun salvataggio dei parametri: un reload riparte da Sofia.
-
-## Go / no-go
-
-| Gate | Condizione | Stato alla consegna |
+| Modello | Ingombro e costruzione | Export |
 |---|---|---|
-| Kernel e static hosting equivalente | Build, worker, font, MIME, booleane e download passano senza backend/COOP/COEP | GO tecnico locale |
-| Hosting reale | Actions verde e smoke test su HTTPS github.io/sottopercorso/ | GO: pubblicato su hecho83.github.io/place-card-studio/ e test live passati |
-| Scambio slicer | Bambu Studio importa 3 corpi, scala mm, colori riassociabili, slicing senza riparazioni inattese | In attesa |
-| Prova H3C | Coupon con più giochi, stampa e montaggio ripetibili; testo aderente e dettagli leggibili | In attesa |
-| Applicazione completa | Tutti i gate sopra e autorizzazione di ambito | NO-GO per ora |
+| Pinguino natalizio | Base 80 × 30 × 6 mm, altezza 93 mm; corpo 4 mm, dettagli 1,1 mm; targhetta 62 × 16 × 3 mm; testo entro 52 × 9 mm, rilievo 0,8 mm | 8 corpi, 4 materiali |
+| Campione tecnico | Base 80 × 30 × 6 mm; targhetta 70 × 22 × 3 mm; testo entro 60 × 14 mm | 3 corpi, 2 materiali |
 
-## Piano futuro Codex
+Unità mm; XY orizzontale, Z verticale. Il pinguino guarda -Y, con sagoma su XZ. Fronti colorati disgiunti, senza sovrapposizioni di volume significative. Un corpo può contenere più isole. Vedere PRINTING.md per i gruppi da mantenere allineati e per i limiti di stampa.
 
-1. Pubblicazione autorizzata completata su hecho83/place-card-studio; verbale live in REPORT.md. Mantenere smoke test, MIME e offline dopo modifiche rilevanti.
-2. Registrare versione Bambu Studio, screenshot albero corpi/colori, dimensioni importate e risultato slicing. Stampare coupon dei giochi 0,15/0,20/0,25/0,30 mm per lato e annotare materiale, orientamento, ugello e profilo effettivamente usati sulla H3C indicata dall'utente.
-3. Dopo approvazione: fissare standard meccanico, sagoma del pinguino e schema dei modelli. Separare interfacce di basetta e targhetta.
-4. Irrobustire import SVG (contenimento testo e tenone, autointersezioni, errori comprensibili), shaping testuale, spessori minimi, tolleranza di discretizzazione, cancellazione e limiti del worker. Aggiungere prove su telefoni fisici e memoria prolungata.
-5. Implementare il solo pinguino pilota con dettagli separati per materiale e export slicer verificato.
-6. Dopo prova stampata: catalogo, nomi multipli, salvataggi locali, raggruppamento per colore e ottimizzazione piatto.
+## Due modalità reali
 
-Ogni fase deve avere campioni esportati e criteri osservabili; nessuna fase grafica sostituisce la validazione meccanica.
+- Assieme integrato: nessun tenone e nessuna sede. I corpi a contatto mantengono materiali separati nel 3MF.
+- Parti intercambiabili: nel pinguino ci sono tenone personaggio/basetta e tenone posteriore targhetta/personaggio, con sedi sottratte dai solidi riceventi. Nel campione tecnico c'è il solo incastro targhetta/basetta. Gioco regolabile 0,1–0,6 mm per lato.
+
+Ogni modifica richiede Genera geometrie: avviso nel box 3D e download bloccati fino alla rigenerazione. Cambio categoria annulla i risultati precedenti per evitare download di un altro modello. Viste 3D, Fronte, Retro ed esplosa; la vista non modifica gli export. 3MF e ZIP utilizzano le stesse mesh mostrate. Lo STL targhetta esclude il nome.
+
+## Architettura e continuità
+
+src/geometry.ts gestisce font, testo, kernel e serializzazione delle mesh. src/penguin.ts possiede tutte le temporanee attraverso il registro own: ogni oggetto Manifold/CrossSection viene liberato in finally. Risultati trasferiti come typed array. Il font resta nel worker. La UI converte SVG solo per il campione tecnico; la targhetta del pinguino ha una sagoma arrotondata controllata, per garantire il contenimento del nome e del tenone.
+
+3MF Core standard con oggetti, componenti e basematerials. Nessun profilo Bambu o mapping AMS; il dialogo di associazione colori può apparire. JSZip genera sia 3MF sia archivio STL. Precache di produzione integrale, cache versionata a contenuto; offline dopo una prima visita completata. Un reload riparte dal pinguino Sofia in modalità integrata, senza conservare configurazioni.
+
+## Verifiche e gate
+
+- PASS locale: 11 test geometrici, mesh chiuse orientate, volumi, due tipi di incastro, assenza di tenoni in integrato, intersezioni tra tutte le coppie di corpi sotto 0,01 mm³ e kernel senza errori anche ricostruendo le mesh esportate.
+- PASS locale: build e 6 prove browser desktop/mobile emulato, categorie vuote, due modelli, download, worker/font/MIME, assenza COOP/COEP e offline Chromium. Screenshot desktop/mobile ispezionati.
+- Hosting: il PoC è già verificato live. Ripetere Actions e collaudo live per il nuovo pinguino prima di dichiarare aggiornata la versione pubblica; registrare esito in REPORT.md.
+- NOT TESTED: slicing e stampa fisica del nuovo pinguino, calibrazione H3C, uso su telefoni fisici e Safari. L'importazione riuscita del vecchio PoC non dimostra questi punti.
+
+## Passi successivi
+
+1. Stampare il pinguino pilota e coupon dei due incastri; registrare slicer, supporti, orientamento, filamenti, ugello e profilo effettivamente usati. Correggere gli spessori solo sulla base di risultati osservati.
+2. Dopo scelta dell'utente, aggiungere un modello per una delle altre festività rispettando catalogo, worker, separazione materiali e test di geometria/export.
+3. Estendere gestione dei colori e schemi del catalogo, poi salvataggi e produzione multipla quando richiesti.
+
+Non avviare automaticamente batch, dieci personaggi o export proprietari Bambu: il nuovo ambito autorizzato riguarda categorie e primo pinguino.

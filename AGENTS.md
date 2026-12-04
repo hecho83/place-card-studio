@@ -1,7 +1,7 @@
 # Istruzioni per continuare in Codex
 
 Leggere PROJECT.md, REPORT.md e README.md prima di modificare il progetto.
-Questo repository è un proof of concept tecnico: non avviare automaticamente lo sviluppo completo o la modellazione del pinguino.
+Il 4 dicembre 2026 l’utente ha autorizzato esplicitamente le categorie Natale, Pasqua, Halloween e altre festività e il primo pinguino natalizio completo. Questo è ora l’ambito corrente: mantenere anche il campione tecnico; non inventare modelli per le categorie ancora vuote né avviare funzionalità ulteriori non richieste.
 
 - Conservare il funzionamento statico, senza backend, CDN runtime o dipendenze da COOP/COEP.
 - Le dipendenze sono fissate da package-lock.json. Usare npm ci, non aggiornare versioni incidentalmente.
@@ -13,4 +13,4 @@ Questo repository è un proof of concept tecnico: non avviare automaticamente lo
 - Registrare PASS/WARNING/FAIL/NOT TESTED in REPORT.md con ambiente e limiti. Un test locale non è una pubblicazione live.
 - Richiedere autorizzazione esplicita prima di creare repository remoti, inviare codice a un account o pubblicare. Il 4 dicembre 2026 l'utente ha confermato esplicitamente in chat la creazione del repository pubblico hecho83/place-card-studio e la pubblicazione su GitHub Pages di sorgenti, documentazione, font, screenshot e file campione. L'autorizzazione riguarda questo progetto e questa destinazione.
 
-Il sito è pubblicato su https://hecho83.github.io/place-card-studio/ tramite origin/main. Il workflow richiede Ubuntu 24.04 e Xvfb per WebGL Firefox. Prossima attività suggerita: documentare importazione/slicing del campione 3MF in Bambu Studio e coupon di incastro; ripetere il collaudo live dopo modifiche rilevanti. Solo dopo un GO esplicito, sviluppare il modello pilota.
+Il sito è pubblicato su https://hecho83.github.io/place-card-studio/ tramite origin/main. Il workflow richiede Ubuntu 24.04 e Xvfb per WebGL Firefox. Prossima attività suggerita: documentare importazione/slicing del campione 3MF in Bambu Studio e coupon di incastro; ripetere il collaudo live dopo modifiche rilevanti. Il GO al modello pilota e alle categorie è stato dato; slicing e stampa fisica del nuovo modello restano da documentare.

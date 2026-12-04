@@ -4,7 +4,8 @@ import {XMLParser} from 'fast-xml-parser';
 test('build statica: worker, font, rendering, download e offline',async({page,context,browserName},info)=>{
  const errors:string[]=[],bad:string[]=[],responses:{url:string;mime:string;coop:string|undefined;coep:string|undefined}[]=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)bad.push(r.url());responses.push({url:r.url(),mime:r.headers()['content-type'],coop:r.headers()['cross-origin-opener-policy'],coep:r.headers()['cross-origin-embedder-policy']});});
- await page.goto('./');await expect(page.getByTestId('status')).toContainText('3 mesh valide',{timeout:30000});
+ await page.goto('./');await expect(page.getByTestId('status')).toContainText('8 mesh valide',{timeout:30000});
+ await page.getByLabel('Modello',{exact:true}).selectOption('technical');await page.getByRole('button',{name:'Genera geometrie'}).first().click();await expect(page.getByTestId('status')).toContainText('3 mesh valide');
  expect(JSON.parse((await page.getByTestId('diagnostics').textContent())!).mode).toBe('integrated');
  expect(await page.evaluate(()=>crossOriginIsolated)).toBe(false);expect(responses.some(r=>r.url.endsWith('.wasm')&&r.mime==='application/wasm')).toBe(true);expect(responses.some(r=>r.url.includes('geometry.worker-')&&['text/javascript','application/javascript'].includes(r.mime.split(';')[0].trim()))).toBe(true);expect(responses.some(r=>r.url.endsWith('.ttf')&&r.mime==='font/ttf')).toBe(true);expect(responses.every(r=>!r.coop&&!r.coep)).toBe(true);
  const canvas=page.locator('canvas');await expect(canvas).toBeVisible();await page.waitForTimeout(600);
@@ -29,7 +30,7 @@ test('build statica: worker, font, rendering, download e offline',async({page,co
  await expect(page.getByTestId('preview-notice')).toHaveCount(0);await expect(page.getByRole('button',{name:/Scarica ZIP/})).toBeEnabled();
  await page.getByLabel('Sagoma SVG').setInputFiles({name:'shape.svg',mimeType:'image/svg+xml',buffer:Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0H100V40H0Z"/></svg>')});await page.getByRole('button',{name:'Genera geometrie'}).first().click();await expect(page.getByTestId('status')).toContainText('3 mesh valide');
  if(browserName==='chromium'){
- await page.waitForFunction(()=>!!navigator.serviceWorker.controller);await context.setOffline(true);await page.reload();await expect(page.getByTestId('status')).toContainText('3 mesh valide',{timeout:30000});await page.getByLabel('Nome',{exact:true}).fill('Offline');await page.getByRole('button',{name:'Genera geometrie'}).first().click();await expect(page.getByTestId('status')).toContainText('3 mesh valide');const event=page.waitForEvent('download');await page.getByRole('button',{name:/Scarica ZIP/}).click();expect((await event).suggestedFilename()).toBe('segnaposto.zip');await context.setOffline(false);
+ await page.waitForFunction(()=>!!navigator.serviceWorker.controller);await context.setOffline(true);await page.reload();await expect(page.getByTestId('status')).toContainText('8 mesh valide',{timeout:30000});await page.getByLabel('Nome',{exact:true}).fill('Offline');await page.getByRole('button',{name:'Genera geometrie'}).first().click();await expect(page.getByTestId('status')).toContainText('8 mesh valide');const event=page.waitForEvent('download');await page.getByRole('button',{name:/Scarica ZIP/}).click();expect((await event).suggestedFilename()).toBe('segnaposto.zip');await context.setOffline(false);
  }
  expect(errors).toEqual([]);expect(bad).toEqual([]);
  await info.attach('asset-evidence',{body:JSON.stringify(responses,null,2),contentType:'application/json'});

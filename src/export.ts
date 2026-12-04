@@ -22,13 +22,13 @@ export async function threeMF(bodies:Body[]):Promise<Uint8Array> {
  return `<object id="${i+2}" name="${xmlEscape(b.name)}" type="model" pid="1" pindex="${colors.indexOf(b.color)}"><mesh><vertices>${vertices}</vertices><triangles>${triangles}</triangles></mesh></object>`;
  }).join('');
  const assemblyId=bodies.length+2;
- z.file('3D/3dmodel.model',`<?xml version="1.0" encoding="UTF-8"?><model unit="millimeter" xml:lang="it-IT" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Place Card Studio PoC</metadata><resources><basematerials id="1">${colors.map((c,i)=>`<base name="Colore ${i+1}" displaycolor="${c.toUpperCase()}FF"/>`).join('')}</basematerials>${objects}<object id="${assemblyId}" type="model" name="Segnaposto"><components>${bodies.map((_,i)=>`<component objectid="${i+2}"/>`).join('')}</components></object></resources><build><item objectid="${assemblyId}"/></build></model>`);
+ z.file('3D/3dmodel.model',`<?xml version="1.0" encoding="UTF-8"?><model unit="millimeter" xml:lang="it-IT" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Application">Place Card Studio</metadata><resources><basematerials id="1">${colors.map((c,i)=>`<base name="Colore ${i+1}" displaycolor="${c.toUpperCase()}FF"/>`).join('')}</basematerials>${objects}<object id="${assemblyId}" type="model" name="Segnaposto"><components>${bodies.map((_,i)=>`<component objectid="${i+2}"/>`).join('')}</components></object></resources><build><item objectid="${assemblyId}"/></build></model>`);
  return z.generateAsync({type:'uint8array',compression:'DEFLATE'});
 }
 export async function bundle(bodies:Body[]):Promise<Uint8Array>{
  const z=new JSZip();for(const b of bodies)z.file(b.name+'.stl',stl(b));
  z.file('segnaposto.3mf',await threeMF(bodies));
- z.file('LEGGIMI.txt','Unita: mm. Coordinate assemblate, piano XY, Z verticale. STL senza colori. 3MF Core: 3 corpi in un assieme e 2 materiali base. Nessun profilo stampante/AMS. Compatibilita Bambu Studio e incastro fisico da verificare.');
+ z.file('LEGGIMI.txt',`Unita: mm. Coordinate assemblate, piano XY, Z verticale. ${bodies.length} corpi e ${new Set(bodies.map(b=>b.color)).size} materiali base. STL senza colori. Targhetta STL senza nome, nome in un file separato. Per parti separate occorre orientare e posizionare le mesh sul piatto; non stampare lettere o dettagli sospesi. La presenza di tenoni e sedi dipende dalla modalita selezionata. Per il pinguino intercambiabile, corpo e dettagli formano il personaggio multicolore, targhetta e nome formano la targhetta; basetta separata. In stampa integrata valutare supporti e orientamento nello slicer. Nessun profilo stampante/AMS. Incastro fisico e stampa da verificare.`);
  return z.generateAsync({type:'uint8array',compression:'DEFLATE'});
 }
 export function download(bytes:Uint8Array,name:string,type:string){const url=URL.createObjectURL(new Blob([new Uint8Array(bytes)],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}

@@ -85,3 +85,16 @@ Evidenze riproducibili: evidence/github-pages-live.json, evidence/github-pages-a
 
 Workflow finale verificato: https://github.com/hecho83/place-card-studio/actions/runs/47397218784 — commit applicativo/test 2e1b2da284920d12ec8a02b2c8bca75abc313ee4. Dopo il deploy finale, confermato che l'asset principale pubblicato coincide con quello usato nel collaudo live. Metadati in evidence/github-pages-deployment.json.
 
+
+
+## Categorie e primo pinguino natalizio completo — 4 dicembre 2026
+
+**Ambito autorizzato.** L'utente ha richiesto di passare dal campione tecnico al primo pinguino completo e al catalogo per festività. Categorie implementate: Natale, Pasqua, Halloween e altre festività; il solo modello completo iniziale è il pinguino di Natale. Le altre categorie mostrano uno stato vuoto esplicito, senza modelli o download fittizi. Il campione tecnico resta nel selettore Modello.
+
+**PASS — geometrie.** Pinguino a sagoma estrusa e strati frontali, altezza 93 mm e base 80 × 30 mm. Otto corpi: basetta, targhetta, nome, corpo/ali, viso/ventre, sciarpa/cuffie, becco/zampe, occhi. Quattro materiali: rosso, avorio, antracite, arancione. Nome adattato entro 52 × 9 mm. In integrato nessun incastro; in intercambiabile tenone/sede alla base e tenone posteriore/sede per la targhetta. Questi sono solidi effettivi esportati, non decorazioni della scena.
+
+**PASS — 11 test Vitest.** Regressione del campione tecnico e nuovi controlli per entrambe le modalità del pinguino: numero/materiali, vertici finiti, facce non degeneri, chiusura e orientamento degli spigoli, volume coerente col kernel, ingombro, geometria posteriore della targhetta e sede della base. Mesh ricostruite dai dati di export con status NoError; intersezioni di tutte le coppie sotto soglia 0,01 mm³, ciascuna con status NoError. 3MF riaperti e controllati per otto mesh, quattro materiali e assieme; tutti gli STL nel pacchetto ZIP.
+
+**PASS — build e 6 prove browser locali.** Chromium desktop, Chromium mobile emulato e Firefox desktop in Windows: due suite per browser. Coperti categorie vuote e ritorno a Natale senza risultati obsoleti, pinguino di default, quattro colori, nomi, due costruzioni, file 3MF scaricati e coordinate degli incastri, viste Fronte e Retro, modello tecnico e import SVG, avvisi di rigenerazione, rendering, MIME e assenza COOP/COEP. Offline Chromium ora ricarica e rigenera il pinguino completo e scarica lo ZIP. Screenshot desktop/mobile del nuovo modello ispezionati. Illuminazione a facce piane per evitare artefatti di normali sulle superfici estruse.
+
+**WARNING / NOT TESTED — stampa.** Il pinguino ha superato la validazione geometrica, non una stampa fisica. Supporti e orientamento, tenuta dei due incastri, spessori per nomi lunghi, slicing/assegnazione filamenti in Bambu Studio per questo nuovo modello restano da verificare. PRINTING.md documenta le parti da mantenere allineate e i limiti. Nessun export nativo Bambu implementato. La prova Bambu riferita dall'utente riguarda il PoC precedente.

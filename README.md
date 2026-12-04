@@ -1,20 +1,22 @@
-# Place Card Studio — proof of concept tecnico
+# Place Card Studio — segnaposto per ogni festa
 
 **Sito online:** https://hecho83.github.io/place-card-studio/  
 **Repository:** https://github.com/hecho83/place-card-studio
 
 Pubblicazione iniziale autorizzata ed eseguita il 4 dicembre 2026. La cartella locale è collegata al remote origin e al branch main. Ogni push su main esegue test e pubblicazione. Per aggiornare il sito, creare un commit delle modifiche desiderate e inviarlo con git push; non serve caricare ZIP.
 
-Applicazione statica funzionante per ridurre i rischi prima dello sviluppo completo. Personalizza il nome, genera tre corpi con incastro e due colori, ruota l'anteprima ed esporta STL / 3MF / ZIP. Leggere [REPORT.md](REPORT.md) per le verifiche effettive e [PROJECT.md](PROJECT.md) per i gate futuri.
+Applicazione statica con catalogo per festività: Natale, Pasqua, Halloween e altre festività. Il primo modello completo è il pinguino natalizio, con nome personalizzabile, otto corpi e quattro materiali. Le altre categorie sono navigabili e dichiarano esplicitamente l’assenza di modelli per ora. Il campione tecnico originale resta nel selettore Modello. Esportazioni effettive STL / 3MF / ZIP. Leggere [REPORT.md](REPORT.md) per le verifiche effettive e [PROJECT.md](PROJECT.md) per i gate futuri.
 
 ## Modalità di costruzione
 
-- **Assieme integrato · senza incastri** (predefinita): targhetta piatta senza tenone e basetta piena senza sede, per stampa insieme in due colori. Il 3MF mantiene tre corpi per materiale.
-- **Parti intercambiabili · con tenone e sede**: targhetta rimovibile con tenone e basetta con sede booleana; il gioco per lato è configurabile.
+- **Assieme integrato · senza incastri** (predefinita): nessun tenone o sede, per stampa insieme in più colori. Il pinguino ha otto corpi e quattro materiali; il campione tecnico tre corpi e due materiali.
+- **Parti intercambiabili · con tenone e sede**: nel pinguino basetta e targhetta sono rimovibili, con due collegamenti a tenone e sede. Nel campione tecnico è presente il solo incastro targhetta/basetta. Il gioco per lato è configurabile.
 
 Scegliere la modalità e premere **Genera geometrie**. Ogni modifica a nome, modalità, gioco o SVG mostra un avviso anche nel box 3D e disabilita i download finché non premi Genera geometrie. La precedente anteprima può restare visibile, esplicitamente segnalata come non aggiornata. 3MF, ZIP e STL esportano tutti la modalità mostrata; il solo STL targhetta non contiene il nome. Vista assemblata/esplosa non cambia il tipo di costruzione.
 
 Dopo aggiornamenti locali, ricaricare la pagina per installare il nuovo service worker, attendere qualche secondo e ricaricare di nuovo. Se compare ancora la vecchia versione, cancellare i dati del sito dalla sezione Application degli strumenti del browser.
+
+Il pinguino è una sagoma 3D a strati con corpo, ali, viso, ventre, occhi, becco, zampe, cuffie, sciarpa, targhetta e basetta. Altezza 93 mm, base 80 × 30 mm. Viste 3D, Fronte, Retro ed esplosa; tutte le mesh esportate sono nella posizione assemblata. Leggere [PRINTING.md](PRINTING.md) per parti e orientamento: il nuovo modello richiede ancora slicing e stampa di prova.
 
 ## Avvio Windows 11
 
@@ -74,7 +76,7 @@ Aprire http://127.0.0.1:4173/place-card-studio/. Per tornare ai test standard: R
 
 ## Prova Bambu Studio / H3C ancora necessaria
 
-Importare il 3MF come modello, verificare scala e tre parti nell'albero, selezionare due filamenti e assegnarli alle parti. Verificare che il nome resti a contatto con la targhetta e che non venga spostato automaticamente sul piatto. Non esiste un mapping AMS o un profilo H3C incorporato. Se il programma ignora displaycolor, annotarlo: i colori Core sono metadati di materiale, non una garanzia di assegnazione automatica dei filamenti. Per gli STL separati mantenere l'allineamento quando necessario; per stampare parti separate posizionarle e orientarle nello slicer. Stampare prima coupon dell'incastro. Non è stata dichiarata compatibilità effettiva con Bambu Studio.
+Importare il 3MF come modello, verificare scala e otto corpi/quattro materiali per il pinguino (tre/due per il campione tecnico), poi assegnare i filamenti alle parti. Verificare che il nome resti a contatto con la targhetta e che non venga spostato automaticamente sul piatto. Non esiste un mapping AMS o un profilo H3C incorporato. Se il programma ignora displaycolor, annotarlo: i colori Core sono metadati di materiale, non una garanzia di assegnazione automatica dei filamenti. Per gli STL separati mantenere l'allineamento quando necessario; per stampare parti separate posizionarle e orientarle nello slicer. Stampare prima coupon dell'incastro. Non è stata dichiarata compatibilità effettiva con Bambu Studio.
 
 ## Riferimenti ufficiali
 
