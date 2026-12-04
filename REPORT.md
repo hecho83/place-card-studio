@@ -1,6 +1,6 @@
 # Report PoC — 4 dicembre 2026
 
-**Decisione: GO tecnico locale; sviluppo completo subordinato ai gate live, slicer e stampa.** Nessun repository remoto creato e nessun sito pubblicato. Il PoC è codice eseguibile, non un mockup.
+**Stato attuale: GO tecnico locale e GitHub Pages live.** Pubblicazione autorizzata il 4 dicembre 2026 su https://hecho83.github.io/place-card-studio/. Sviluppo completo ancora subordinato a verifica slicer documentata e stampa fisica. Le sezioni iniziali conservano il verbale del primo collaudo; gli aggiornamenti in fondo riportano le verifiche successive.
 
 ## Build di produzione e hosting statico
 
@@ -67,3 +67,21 @@ Le sezioni precedenti descrivono il collaudo iniziale. Questo aggiornamento intr
 **PASS — interfaccia.** Le modifiche a nome, modalità, gioco o SVG segnalano che occorre premere Genera geometrie. Nel box 3D compare un avviso con pulsante; l'ultima anteprima resta visibile ed è indicata come precedente. Il comando principale è evidenziato e i download sono sospesi fino alla generazione. Risposte del worker già superate da nuove modifiche vengono ignorate.
 
 **PASS — verifiche.** Build di produzione e 3 prove Playwright passate (Chromium desktop/mobile emulato, Firefox desktop). Verificati avviso dopo modifica del nome, download disabilitato, rigenerazione tramite il pulsante nel box 3D, scomparsa avviso e riattivazione download. Screenshot dello stato pendente salvati e desktop ispezionato visivamente. Restano passanti i controlli browser di geometrie esportate, rendering e offline Chromium. Kernel ed esportatori non modificati.
+
+
+## Pubblicazione GitHub Pages e collaudo live — 4 dicembre 2026
+
+**PASS — pubblicazione.** Repository pubblico https://github.com/hecho83/place-card-studio e sito HTTPS https://hecho83.github.io/place-card-studio/. Autorizzazione esplicita dell'utente per sorgenti, documenti, font, screenshot e campioni. La cartella locale è un repository Git con origin e main collegati al repository remoto. Dipendenze installate, dist, risultati temporanei e work esclusi da Git.
+
+**PASS — workflow reale.** Installazione con npm ci, 9 test geometrici, build, 3 prove browser e deploy completati su GitHub Actions. Il primo tentativo ha rilevato che ubuntu-latest era passato a Ubuntu 26.04, non supportato da Playwright 1.57: fissato ubuntu-24.04. Firefox non creava WebGL in modalità headless Linux: introdotto Xvfb con rendering software e browser in modalità headed, mantenendo la verifica dei pixel del modello. Nessuna dipendenza aggiornata e nessun test rimosso.
+
+**PASS — test del sito pubblico da Windows 11.** Tre prove Playwright passate il 4 dicembre 2026 alle 19:23 Europe/Rome su Chromium desktop, Chromium mobile emulato e Firefox desktop. URL effettivo /place-card-studio/, generazione WASM nel worker, font locale, SVG, rendering, cambio modalità, avviso di modifiche pendenti, 3MF/STL/ZIP realmente scaricati. Su Chromium passati anche reload completo senza rete, nuova generazione e download. Nessun errore JavaScript non gestito o HTTP >=400 osservato nelle prove browser. GitHub serve il worker con application/javascript; charset=utf-8, MIME valido ora accettato dal test insieme a text/javascript. WASM application/wasm, font font/ttf; assenza COOP/COEP e crossOriginIsolated=false osservati live.
+
+Evidenze riproducibili: evidence/github-pages-live.json, evidence/github-pages-assets.json e evidence/github-pages-desktop.png. Screenshot e file campione scaricati durante il collaudo sono conservati localmente anche sotto work/live-results (non pubblicato).
+
+**EVIDENZA UTENTE — Bambu Studio.** L'utente riferisce che la versione locale funziona anche in Bambu Studio; il precedente progetto allegato documenta BambuStudio-02.09.02.62. Non è stato osservato direttamente lo slicing o eseguita una stampa. Per il 3MF scaricato dal sito pubblico, importazione/slicing manuali restano da ripetere e documentare. Export ancora 3MF Core: nessuna promessa di assenza della finestra colori.
+
+**NOT TESTED.** Telefono fisico, Safari/iOS, installazione PWA dal menu, coupon meccanico e stampa su H3C. Restano i limiti PoC per SVG arbitrari e tipografia. Il successo Pages autorizza a proseguire il collaudo, non avvia automaticamente lo sviluppo completo.
+
+Workflow finale verificato: https://github.com/hecho83/place-card-studio/actions/runs/47397218784 — commit applicativo/test 2e1b2da284920d12ec8a02b2c8bca75abc313ee4. Dopo il deploy finale, confermato che l'asset principale pubblicato coincide con quello usato nel collaudo live. Metadati in evidence/github-pages-deployment.json.
+

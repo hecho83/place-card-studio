@@ -1,0 +1,137 @@
+[
+  {
+    "browser": "chromium-desktop",
+    "assets": [
+      {
+        "url": "https://hecho83.github.io/place-card-studio/",
+        "mime": "text/html; charset=utf-8"
+      },
+      {
+        "url": "https://hecho83.github.io/place-card-studio/assets/index-VnnlAhjQ.js",
+        "mime": "application/javascript; charset=utf-8"
+      },
+      {
+        "url": "https://hecho83.github.io/place-card-studio/assets/index-U8pQOPCc.css",
+        "mime": "text/css; charset=utf-8"
+      },
+      {
+        "url": "https://hecho83.github.io/place-card-studio/assets/geometry.worker-Bp2WuyHK.js",
+        "mime": "application/javascript; charset=utf-8"
+      },
+      {
+        "url": "https://hecho83.github.io/place-card-studio/fonts/NotoSans.ttf",
+        "mime": "font/ttf"
+      },
+      {
+        "url": "https://hecho83.github.io/place-card-studio/assets/manifold-B_yLhOkb.wasm",
+        "mime": "application/wasm"
+      },
+      {
+        "url": "https://hecho83.github.io/place-card-studio/",
+        "mime": "text/html; charset=utf-8"
+      },
+      {
+        "url": "https://hecho83.github.io/place-card-studio/assets/index-U8pQOPCc.css",
+        "mime": "text/css; charset=utf-8"
+      },
+      {
+        "url": "https://hecho83.github.io/place-card-studio/assets/index-VnnlAhjQ.js",
+        "mime": "application/javascript; charset=utf-8"
+      },
+      {
+        "url": "https://hecho83.github.io/place-card-studio/assets/geometry.worker-Bp2WuyHK.js",
+        "mime": "application/javascript; charset=utf-8"
+      },
+      {
+        "url": "https://hecho83.github.io/place-card-studio/assets/manifold-B_yLhOkb.wasm",
+        "mime": "application/wasm"
+      },
+      {
+        "url": "https://hecho83.github.io/place-card-studio/fonts/NotoSans.ttf",
+        "mime": "font/ttf"
+      }
+    ]
+  },
+  {
+    "browser": "chromium-mobile",
+    "assets": [
+      {
+        "url": "https://hecho83.github.io/place-card-studio/",
+        "mime": "text/html; charset=utf-8"
+      },
+      {
+        "url": "https://hecho83.github.io/place-card-studio/assets/index-U8pQOPCc.css",
+        "mime": "text/css; charset=utf-8"
+      },
+      {
+        "url": "https://hecho83.github.io/place-card-studio/assets/index-VnnlAhjQ.js",
+        "mime": "application/javascript; charset=utf-8"
+      },
+      {
+        "url": "https://hecho83.github.io/place-card-studio/assets/geometry.worker-Bp2WuyHK.js",
+        "mime": "application/javascript; charset=utf-8"
+      },
+      {
+        "url": "https://hecho83.github.io/place-card-studio/fonts/NotoSans.ttf",
+        "mime": "font/ttf"
+      },
+      {
+        "url": "https://hecho83.github.io/place-card-studio/assets/manifold-B_yLhOkb.wasm",
+        "mime": "application/wasm"
+      },
+      {
+        "url": "https://hecho83.github.io/place-card-studio/",
+        "mime": "text/html; charset=utf-8"
+      },
+      {
+        "url": "https://hecho83.github.io/place-card-studio/assets/index-U8pQOPCc.css",
+        "mime": "text/css; charset=utf-8"
+      },
+      {
+        "url": "https://hecho83.github.io/place-card-studio/assets/index-VnnlAhjQ.js",
+        "mime": "application/javascript; charset=utf-8"
+      },
+      {
+        "url": "https://hecho83.github.io/place-card-studio/assets/geometry.worker-Bp2WuyHK.js",
+        "mime": "application/javascript; charset=utf-8"
+      },
+      {
+        "url": "https://hecho83.github.io/place-card-studio/assets/manifold-B_yLhOkb.wasm",
+        "mime": "application/wasm"
+      },
+      {
+        "url": "https://hecho83.github.io/place-card-studio/fonts/NotoSans.ttf",
+        "mime": "font/ttf"
+      }
+    ]
+  },
+  {
+    "browser": "firefox-desktop",
+    "assets": [
+      {
+        "url": "https://hecho83.github.io/place-card-studio/",
+        "mime": "text/html; charset=utf-8"
+      },
+      {
+        "url": "https://hecho83.github.io/place-card-studio/assets/index-VnnlAhjQ.js",
+        "mime": "application/javascript; charset=utf-8"
+      },
+      {
+        "url": "https://hecho83.github.io/place-card-studio/assets/index-U8pQOPCc.css",
+        "mime": "text/css; charset=utf-8"
+      },
+      {
+        "url": "https://hecho83.github.io/place-card-studio/assets/geometry.worker-Bp2WuyHK.js",
+        "mime": "application/javascript; charset=utf-8"
+      },
+      {
+        "url": "https://hecho83.github.io/place-card-studio/assets/manifold-B_yLhOkb.wasm",
+        "mime": "application/wasm"
+      },
+      {
+        "url": "https://hecho83.github.io/place-card-studio/fonts/NotoSans.ttf",
+        "mime": "font/ttf"
+      }
+    ]
+  }
+]

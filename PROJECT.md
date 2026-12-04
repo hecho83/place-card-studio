@@ -23,14 +23,14 @@ UI: parsing SVG con SVGLoader, invio contorni e parametri al worker. Worker: car
 | Gate | Condizione | Stato alla consegna |
 |---|---|---|
 | Kernel e static hosting equivalente | Build, worker, font, MIME, booleane e download passano senza backend/COOP/COEP | GO tecnico locale |
-| Hosting reale | Actions verde e smoke test su HTTPS github.io/sottopercorso/ | In attesa, nessuna pubblicazione autorizzata |
+| Hosting reale | Actions verde e smoke test su HTTPS github.io/sottopercorso/ | GO: pubblicato su hecho83.github.io/place-card-studio/ e test live passati |
 | Scambio slicer | Bambu Studio importa 3 corpi, scala mm, colori riassociabili, slicing senza riparazioni inattese | In attesa |
 | Prova H3C | Coupon con più giochi, stampa e montaggio ripetibili; testo aderente e dettagli leggibili | In attesa |
 | Applicazione completa | Tutti i gate sopra e autorizzazione di ambito | NO-GO per ora |
 
 ## Piano futuro Codex
 
-1. Pubblicazione autorizzata e verbale del test live (URL, commit, browser/versione, MIME e offline).
+1. Pubblicazione autorizzata completata su hecho83/place-card-studio; verbale live in REPORT.md. Mantenere smoke test, MIME e offline dopo modifiche rilevanti.
 2. Registrare versione Bambu Studio, screenshot albero corpi/colori, dimensioni importate e risultato slicing. Stampare coupon dei giochi 0,15/0,20/0,25/0,30 mm per lato e annotare materiale, orientamento, ugello e profilo effettivamente usati sulla H3C indicata dall'utente.
 3. Dopo approvazione: fissare standard meccanico, sagoma del pinguino e schema dei modelli. Separare interfacce di basetta e targhetta.
 4. Irrobustire import SVG (contenimento testo e tenone, autointersezioni, errori comprensibili), shaping testuale, spessori minimi, tolleranza di discretizzazione, cancellazione e limiti del worker. Aggiungere prove su telefoni fisici e memoria prolungata.

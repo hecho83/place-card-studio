@@ -1,5 +1,10 @@
 # Place Card Studio — proof of concept tecnico
 
+**Sito online:** https://hecho83.github.io/place-card-studio/  
+**Repository:** https://github.com/hecho83/place-card-studio
+
+Pubblicazione iniziale autorizzata ed eseguita il 4 dicembre 2026. La cartella locale è collegata al remote origin e al branch main. Ogni push su main esegue test e pubblicazione. Per aggiornare il sito, creare un commit delle modifiche desiderate e inviarlo con git push; non serve caricare ZIP.
+
 Applicazione statica funzionante per ridurre i rischi prima dello sviluppo completo. Personalizza il nome, genera tre corpi con incastro e due colori, ruota l'anteprima ed esporta STL / 3MF / ZIP. Leggere [REPORT.md](REPORT.md) per le verifiche effettive e [PROJECT.md](PROJECT.md) per i gate futuri.
 
 ## Modalità di costruzione
@@ -40,14 +45,14 @@ L'app include Noto Sans (SIL OFL 1.1, licenza in public/fonts/OFL.txt). Tutti i 
 
 ## Pubblicazione gratuita GitHub Pages — da eseguire soltanto quando autorizzata
 
-Questa consegna non ha creato repository remoti né pubblicato siti.
+Il repository attuale è già pubblico e Pages è attivo. I passaggi seguenti documentano la configurazione per eventuali nuove installazioni.
 
 1. Creare sul proprio account GitHub un repository **pubblico** chiamato per esempio place-card-studio. Per seguire esattamente questo flusso usare un repository di progetto, non nomeutente.github.io, senza dominio personalizzato.
 2. Caricare il contenuto della cartella del repository alla radice: package.json, package-lock.json, src, public, scripts, tests e **.github/workflows/pages.yml**, oltre ai documenti. Non caricare node_modules. In alternativa usare GitHub Desktop, Add existing repository / Create a repository here, poi Publish repository pubblico. Assicurarsi che il branch sia main.
 3. Su GitHub: **Settings → Pages → Build and deployment → Source → GitHub Actions**. Se Actions richiede abilitazione, abilitarlo per questo repository.
 4. Nella scheda Actions aprire **Test and deploy Pages**, scegliere **Run workflow → main**. Il workflow esegue npm ci, test kernel, build, prove browser, poi ricostruisce con BASE_PATH derivato dal nome reale del repository. Il deploy avviene solo dopo i controlli; le pull request eseguono verifiche senza deploy.
 5. Attendere entrambi i job verdi e aprire il link del deployment github-pages: https://NOMEUTENTE.github.io/place-card-studio/. Mantenere lo slash finale. Repository pubblico e hosting Pages rientrano nell'offerta gratuita; verificare i termini correnti prima di un uso commerciale o intensivo.
-6. Ogni successivo push su main ripete test e pubblicazione. Gli artefatti browser-evidence del workflow aiutano a diagnosticare errori. Il workflow è preparato ma **non è stato eseguito su GitHub**.
+6. Ogni successivo push su main ripete test e pubblicazione. Gli artefatti browser-evidence del workflow aiutano a diagnosticare errori. Il workflow è stato eseguito con successo su GitHub. Il runner è fissato a Ubuntu 24.04 per Playwright 1.57; i browser usano un display virtuale Xvfb per verificare anche WebGL in Firefox.
 
 Per simulare localmente un altro nome di repository:
 
@@ -65,7 +70,7 @@ Aprire http://127.0.0.1:4173/place-card-studio/. Per tornare ai test standard: R
 - In DevTools → Network: nessun 404, worker JavaScript, WASM application/wasm, font font/ttf; richieste dentro il sottopercorso. In Console: crossOriginIsolated deve poter essere false e l'app deve funzionare comunque. Non aggiungere soluzioni COOP/COEP tramite service worker.
 - Aspettare “Risorse salvate”, ricaricare una volta; disattivare la rete, ricaricare, generare un nome diverso e scaricare lo ZIP. Riattivare la rete. Non limitarsi a tenere aperta una pagina già caricata.
 - Ripetere su browser desktop e telefoni fisici disponibili, annotando versioni. Per un aggiornamento che mostri risorse vecchie: DevTools → Application → Service Workers → Unregister e Clear site data, poi ricaricare online.
-- Registrare URL, commit, data, browser e risultati nel report. Finché ciò non avviene, GitHub Pages live rimane NOT TESTED.
+- Registrare URL, commit, data, browser e risultati nel report. La verifica live iniziale è registrata in REPORT.md; ripetere questi controlli dopo cambiamenti rilevanti.
 
 ## Prova Bambu Studio / H3C ancora necessaria
 
