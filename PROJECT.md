@@ -34,7 +34,7 @@ src/geometry.ts gestisce font, testo, kernel e serializzazione delle mesh. src/p
 
 - PASS locale: 11 test geometrici, mesh chiuse orientate, volumi, due tipi di incastro, assenza di tenoni in integrato, intersezioni tra tutte le coppie di corpi sotto 0,01 mm³ e kernel senza errori anche ricostruendo le mesh esportate.
 - PASS locale: build e 6 prove browser desktop/mobile emulato, categorie vuote, due modelli, download, worker/font/MIME, assenza COOP/COEP e offline Chromium. Screenshot desktop/mobile ispezionati.
-- Hosting: il PoC è già verificato live. Ripetere Actions e collaudo live per il nuovo pinguino prima di dichiarare aggiornata la versione pubblica; registrare esito in REPORT.md.
+- PASS hosting: nuovo pinguino e categorie pubblicati e collaudati sul vero GitHub Pages; 11 test e 6 prove browser passati in Actions, deploy riuscito, 6 prove live passate. Verbale e link in REPORT.md.
 - NOT TESTED: slicing e stampa fisica del nuovo pinguino, calibrazione H3C, uso su telefoni fisici e Safari. L'importazione riuscita del vecchio PoC non dimostra questi punti.
 
 ## Passi successivi

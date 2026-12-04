@@ -43,7 +43,7 @@ npm run test:browser
 
 I browser test avviano/chiudono il server statico sulla porta 4173. Chiudere prima una preview di build diversa. Screenshot ed evidenze asset vengono scritti in test-results. Chromium mobile è un'emulazione Pixel 7 su Windows, non un telefono fisico. Firefox verifica rendering/download; l'offline automatico è collaudato su Chromium.
 
-L'app include Noto Sans (SIL OFL 1.1, licenza in public/fonts/OFL.txt). Tutti i file runtime sono locali: nessuna CDN. I nomi non vengono inviati a servizi remoti. SVG semplici fino a 100 KB: contorno pieno, largo al centro, senza immagini/script/riferimenti esterni. Le sagome vengono normalizzate a 70 × 22 mm. Non c'è ancora controllo automatico che testo e tenone siano contenuti in una sagoma arbitraria. Font complessi, emoji e shaping multilingua avanzato non sono obiettivi del PoC.
+L'app include Noto Sans (SIL OFL 1.1, licenza in public/fonts/OFL.txt). Tutti i file runtime sono locali: nessuna CDN. I nomi non vengono inviati a servizi remoti. Import SVG disponibile selezionando Targhetta tecnica. SVG semplici fino a 100 KB: contorno pieno, largo al centro, senza immagini/script/riferimenti esterni. Le sagome vengono normalizzate a 70 × 22 mm. Non c'è ancora controllo automatico che testo e tenone siano contenuti in una sagoma arbitraria. Font complessi, emoji e shaping multilingua avanzato non sono obiettivi del PoC.
 
 ## Pubblicazione gratuita GitHub Pages — da eseguire soltanto quando autorizzata
 
